@@ -528,6 +528,52 @@
             margin-top: 20px;
         }
 
+
+        .leadership-content {
+            display: grid;
+            grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.6fr);
+            gap: 42px;
+            align-items: center;
+            max-width: 1050px;
+            margin: 28px auto 0;
+            padding: 30px 32px;
+            background: linear-gradient(135deg, #10243a, #0b192a);
+            border: 1px solid #25435e;
+            border-radius: 14px;
+        }
+        .leadership-photo {
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: center 35%;
+            border-radius: 12px;
+            border: 2px solid #42d9ff;
+            display: block;
+            margin: 0 auto;
+        }
+        .leadership-copy h3 {
+            color: #fff;
+            font-size: clamp(25px, 3vw, 34px);
+            margin: 8px 0 10px;
+        }
+        .leadership-role {
+            color: #42d9ff;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .leadership-copy p {
+            color: #c0d0df;
+            line-height: 1.8;
+        }
+        @media(max-width: 700px) {
+            .leadership-content {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                padding: 24px;
+            }
+        }
+
         /* MOBILE */
 
         @media(max-width: 700px) {
@@ -927,6 +973,19 @@
                 </p>
 
                 <p class="founder-belief">“Science is for everyone.”</p>
+            </div>
+        </div>
+
+        <div class="leadership-content">
+            <img class="leadership-photo"
+                 src="asmita-dwivedi.jpg"
+                 alt="Asmita Dwivedi, Chief Operating Officer of Physical Sciences Consultorium">
+
+            <div class="leadership-copy">
+                <div class="tag">PSC LEADERSHIP</div>
+                <h3>Asmita Dwivedi</h3>
+                <div class="leadership-role">Chief Operating Officer (COO)</div>
+                <p>Physical Sciences Consultorium (PSC)</p>
             </div>
         </div>
 
