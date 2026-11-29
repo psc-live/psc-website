@@ -1,1 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Physics Practice Set: 1,200+ MCQs | PSC</title>
+    <meta name="description" content="Access the free PSC Physics Practice Set: 1,200+ Physics MCQs in a 161-page PDF for M.Sc. Physics entrance examinations and graduate-level competitive examinations.">
+    <meta name="author" content="Physical Sciences Consultorium">
+    <link rel="canonical" href="https://psc-live.github.io/psc-website/resources/physics-practice-set/">
+
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Physical Sciences Consultorium">
+    <meta property="og:title" content="Physics Practice Set: 1,200+ MCQs | PSC">
+    <meta property="og:description" content="Free 161-page Physics practice set from PSC for M.Sc. entrance and graduate-level competitive examination preparation.">
+    <meta property="og:url" content="https://psc-live.github.io/psc-website/resources/physics-practice-set/">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #07111f;
+            color: white;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #20364d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .brand-tagline {
+            color: #42d9ff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 6px;
+        }
+
+        nav a {
+            color: #d0deec;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        nav a:hover {
+            color: #42d9ff;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 75vh;
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(
+                circle at 80% 30%,
+                #163d5c,
+                #07111f 65%
+            );
+        }
+
+        .tag {
+            color: #42d9ff;
+            letter-spacing: 3px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 7vw, 82px);
+            max-width: 850px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            color: #42d9ff;
+        }
+
+        .hero p {
+            color: #c0d0df;
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            background: #42d9ff;
+            color: #07111f;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            width: fit-content;
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            padding: 85px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin: 15px 0;
+        }
+
+        .section-title p {
+            color: #b6c8da;
+            line-height: 1.8;
+        }
+
+        /* EXPLORE PSC */
+
+        .explore {
+            background: #0b192a;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: #10243a;
+            padding: 30px;
+            border: 1px solid #25435e;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #b6c8da;
+            line-height: 1.7;
+        }
+
+        .icon {
+            font-size: 32px;
+        }
+
+        /* ABOUT PSC */
+
+        .about {
+            background: #07111f;
+        }
+
+        .about-intro {
+            max-width: 850px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .about-intro h2 {
+            font-size: 40px;
+            margin-bottom: 25px;
+        }
+
+        .about-intro p {
+            color: #c0d0df;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .about-box {
+            padding: 32px;
+            background: #10243a;
+            border: 1px solid #25435e;
+            border-radius: 10px;
+        }
+
+        .about-box h3 {
+            color: #42d9ff;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .about-box p {
+            color: #b6c8da;
+            line-height: 1.8;
+        }
+
+        .focus-list {
+            margin-top: 15px;
+            padding-left: 20px;
+            color: #c0d0df;
+            line-height: 2;
+        }
+
+        /* CONNECT WITH PSC */
+
+        .connect-section {
+            background: #0b192a;
+            padding: 65px 10%;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 20px;
+            border: 1px solid #25435e;
+            border-radius: 8px;
+            background: #10243a;
+            color: #d0deec;
+            text-decoration: none;
+            font-weight: bold;
+            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        .social-link:hover {
+            border-color: #42d9ff;
+            color: #42d9ff;
+            transform: translateY(-3px);
+        }
+
+        .social-symbol {
+            color: #42d9ff;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 1.15fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 38px auto 0;
+            text-align: left;
+        }
+
+        .contact-info, .contact-form {
+            background: #10243a;
+            border: 1px solid #25435e;
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .contact-info h3, .contact-form h3 {
+            color: #ffffff;
+            margin: 0 0 14px;
+        }
+
+        .contact-info p {
+            color: #c0d0df;
+            line-height: 1.8;
+        }
+
+        .contact-email {
+            color: #42d9ff;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-form label {
+            display: block;
+            color: #d0deec;
+            margin: 14px 0 7px;
+            font-weight: 600;
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 13px;
+            border: 1px solid #35536e;
+            border-radius: 7px;
+            background: #07111f;
+            color: #ffffff;
+            font: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            margin-top: 18px;
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 7px;
+            background: #42d9ff;
+            color: #07111f;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #ffffff;
+        }
+
+        .form-note {
+            color: #9fb3c7;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 760px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 20px;
+            text-align: center;
+            color: #8da2b7;
+            border-top: 1px solid #20364d;
+            line-height: 1.9;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* PSC VIDEO SERIES */
+
+        .series-section {
+            background: #0b192a;
+        }
+
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .series-card {
+            display: flex;
+            flex-direction: column;
+            background: #10243a;
+            border: 1px solid #25435e;
+            border-radius: 10px;
+            padding: 25px;
+            min-height: 215px;
+        }
+
+        .series-card h3 {
+            color: #ffffff;
+            font-size: 20px;
+            margin: 14px 0 10px;
+        }
+
+        .series-card p {
+            color: #b6c8da;
+            line-height: 1.65;
+            flex-grow: 1;
+        }
+
+        .series-card a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #42d9ff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .series-card a:hover {
+            color: #ffffff;
+        }
+
+        .series-icon {
+            font-size: 29px;
+        }
+
+        /* FEATURED PLAYLIST PLAYER */
+
+        .watch-section {
+            background: #07111f;
+        }
+
+        .watch-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid #25435e;
+            border-radius: 12px;
+            background: #10243a;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .watch-note {
+            color: #b6c8da;
+            text-align: center;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        /* FOUNDER PROFILE */
+
+        .founder-section {
+            background: #07111f;
+        }
+
+        .founder-content {
+            display: grid;
+            grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.6fr);
+            gap: 48px;
+            align-items: center;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 32px;
+            background: linear-gradient(135deg, #10243a, #0b192a);
+            border: 1px solid #25435e;
+            border-radius: 14px;
+        }
+
+        .founder-photo {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center 35%;
+            border-radius: 12px;
+            border: 2px solid #42d9ff;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .founder-copy h2 {
+            font-size: clamp(29px, 4vw, 40px);
+            margin: 8px 0 10px;
+        }
+
+        .founder-role {
+            color: #42d9ff;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .founder-copy p {
+            color: #c0d0df;
+            line-height: 1.85;
+            margin-bottom: 15px;
+        }
+
+        .founder-belief {
+            color: #42d9ff !important;
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .cards,
+            .about-grid,
+            .series-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 65px 7%;
+            }
+
+            .about-intro h2 {
+                font-size: 32px;
+            }
+
+            .founder-content {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 22px;
+            }
+
+            .founder-photo {
+                max-width: 280px;
+            }
+        }
+
+
+        /* FREE LEARNING RESOURCES */
+        .resource-card {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px;
+            background: #10243a;
+            border: 1px solid #25435e;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        .resource-card h3 {
+            color: #ffffff;
+            font-size: 24px;
+            margin: 12px 0;
+        }
+        .resource-card p {
+            color: #b6c8da;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .resource-meta {
+            color: #42d9ff;
+            font-size: 13px;
+            margin: 14px 0;
+        }
+        .resource-note {
+            color: #9fb3c7;
+            font-size: 13px;
+        }
+        @media (max-width: 700px) {
+            .resource-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <img src="../../psc-logo-transparent.png" alt="PSC Logo">
+            <div>
+                <div class="brand-name">Physical Sciences Consultorium</div>
+                <div class="brand-tagline">SCIENCE IS FOR EVERYONE</div>
+            </div>
+        </div>
+        <nav>
+            <a href="../../#about">About</a>
+            <a href="../../#founder">Founder</a>
+            <a href="../../">Home</a>
+            <a href="../../#series">Science Series</a>
+            <a href="../../#resources">Resource</a>
+            <a href="../../#connect">Connect</a>
+        </nav>
+    </header>
+
+    <section class="section about">
+        <div class="section-title">
+            <div class="tag">PSC FREE LEARNING RESOURCE</div>
+            <h1 style="font-size:clamp(34px,5vw,56px); line-height:1.15; margin-bottom:18px;">
+                Physics Practice Set
+            </h1>
+            <p>1,200+ Physics MCQs for independent practice and examination preparation.</p>
+        </div>
+
+        <div class="resource-card" style="display:block;">
+            <div class="tag">FREE PDF RESOURCE</div>
+            <h3>Practise. Revise. Strengthen your Physics.</h3>
+            <p>
+                The PSC Physics Practice Set brings together more than 1,200
+                Physics multiple-choice questions in a 161-page PDF.
+            </p>
+            <div class="resource-meta">1,200+ Questions &nbsp; | &nbsp; 161 pages &nbsp; | &nbsp; PDF</div>
+
+            <h3>Who may find this useful?</h3>
+            <p>
+                This resource is useful for students preparing for M.Sc. (Physics)
+                entrance examinations and graduate-level competitive examinations.
+                It can also support independent revision and MCQ practice.
+            </p>
+
+            <h3>How to use this resource</h3>
+            <p>
+                Use the questions for independent practice and self-assessment.
+                Work through the questions at your own pace and use the set to
+                identify topics that need further revision.
+            </p>
+
+            <p class="resource-note">
+                Please note: This practice set is provided without an answer key
+                or worked solutions.
+            </p>
+
+            <a class="button" href="../../PSC_Physics_Practice_Set.pdf"
+               target="_blank" rel="noopener">
+                View / Download Practice Set (PDF)
+            </a>
+        </div>
+
+        <p class="watch-note">
+            <a href="../../#resources" style="color:#42d9ff; text-decoration:none;">← Back to PSC Resources</a>
+        </p>
+    </section>
+
+    <footer>
+        <strong>Physical Sciences Consultorium (PSC)</strong><br>
+        Science is for Everyone.<br>
+        Exploring Science. Inspiring Curiosity.<br>
+        © 2026 PSC. All rights reserved.
+    </footer>
+</body>
+</html>
