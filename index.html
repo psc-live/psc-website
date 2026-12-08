@@ -437,6 +437,61 @@
             font-size: 29px;
         }
 
+        .collection-group {
+            margin-top: 54px;
+        }
+
+        .collection-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #25435e;
+        }
+
+        .collection-heading h3 {
+            color: #ffffff;
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .collection-count {
+            color: #42d9ff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .collection-description {
+            color: #b6c8da;
+            line-height: 1.7;
+            margin: -8px 0 22px;
+        }
+
+        .series-card .series-type {
+            display: inline-block;
+            width: fit-content;
+            margin-top: 12px;
+            padding: 5px 9px;
+            border: 1px solid #28506c;
+            border-radius: 20px;
+            color: #8fdff3;
+            font-size: 11px;
+            letter-spacing: 0.4px;
+        }
+
+        @media (max-width: 700px) {
+            .collection-group {
+                margin-top: 42px;
+            }
+
+            .collection-heading {
+                align-items: flex-start;
+            }
+        }
+
         /* FEATURED PLAYLIST PLAYER */
 
         .watch-section {
@@ -683,7 +738,7 @@
             <a href="#about">About</a>
             <a href="#founder">Founder</a>
             <a href="#">Home</a>
-            <a href="#series">Science Series</a>
+            <a href="#series">Open Courses</a>
             <a href="#resources">Resource</a>
             <a href="#connect">Connect</a>
         </nav>
@@ -713,87 +768,213 @@
 
     </section>
 
-    <!-- PSC VIDEO SERIES -->
+    <!-- PSC OPEN COURSES & VIDEO SERIES -->
 
     <section class="section series-section" id="series">
 
         <div class="section-title">
             <div class="tag">LEARN WITH PSC</div>
-            <h2>Explore Our Video Series</h2>
+            <h2>PSC Open Courses</h2>
             <p>
-                Discover curated PSC playlists exploring physics,
-                technology, mathematics, space and interdisciplinary science.
+                Explore free and open-access learning opportunities from Physical Sciences Consultorium.
+                Follow structured courses or discover curated video series across science and technology.
             </p>
         </div>
 
-        <div class="series-grid">
-
-            <div class="series-card">
-                <div class="series-icon">⚡</div>
-                <h3>The Semiconductor Age</h3>
-                <p>Explore the science and ideas behind semiconductor technology.</p>
-                <a href="https://youtube.com/playlist?list=PLKz5cD2w-1es" target="_blank" rel="noopener">Watch Playlist →</a>
+        <!-- PSC OPEN SCIENCE COURSES -->
+        <div class="collection-group">
+            <div class="collection-heading">
+                <h3>PSC Open Science Courses</h3>
+                <span class="collection-count">05 COURSES</span>
             </div>
+            <p class="collection-description">
+                Structured learning pathways designed to help learners explore scientific concepts
+                and emerging technologies through sequential video lessons.
+            </p>
 
-            <div class="series-card">
-                <div class="series-icon">🩺</div>
-                <h3>Medical Physics 101</h3>
-                <p>Discover the role of physics in medicine and healthcare technologies.</p>
-                <a href="https://youtube.com/playlist?list=PLh-AYGuVxwovYLtbkkhWWirwIlxfC0xdN" target="_blank" rel="noopener">Watch Playlist →</a>
+            <div class="series-grid">
+
+                <div class="series-card">
+                    <div class="series-icon">⚡</div>
+                    <h3>The Semiconductor Age | Understanding the Technology Shaping Our Future</h3>
+                    <p>Explore the science of semiconductors and the technologies shaping the modern world.</p>
+                    <span class="series-type">OPEN SCIENCE COURSE</span>
+                    <a href="https://www.youtube.com/playlist?list=PLKz5cD2w-1es" target="_blank" rel="noopener">Explore Course →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🤖</div>
+                    <h3>THE ROBOTICS AGE | From Machines to Intelligence</h3>
+                    <p>Discover the scientific principles and technologies behind modern robotics and intelligent machines.</p>
+                    <span class="series-type">OPEN SCIENCE COURSE</span>
+                    <a href="https://www.youtube.com/playlist?list=PLCACKd1oh1mI" target="_blank" rel="noopener">Explore Course →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🪐</div>
+                    <h3>SPACE SCIENCE | Exploring the Universe Through Physics and Astronomy</h3>
+                    <p>Explore the universe, astronomical objects and space phenomena through physics and astronomy.</p>
+                    <span class="series-type">OPEN SCIENCE COURSE</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwosSo-wH0P93HTb-tDVUsZDc" target="_blank" rel="noopener">Explore Course →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">ℹ️</div>
+                    <h3>BEYOND MATTER AND LIGHT: THE INFORMATION UNIVERSE | PSC Science Series</h3>
+                    <p>Investigate information as a scientific concept and explore its connections with the physical universe.</p>
+                    <span class="series-type">OPEN SCIENCE COURSE</span>
+                    <a href="https://www.youtube.com/playlist?list=PLXODrKutbMwo" target="_blank" rel="noopener">Explore Course →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🔷</div>
+                    <h3>LIQUID CRYSTALS — Physics of a Responsive World</h3>
+                    <p>Understand materials that combine fluidity with molecular order and respond to external conditions.</p>
+                    <span class="series-type">OPEN SCIENCE COURSE</span>
+                    <a href="https://www.youtube.com/playlist?list=PLe_4ysmpS9Mo" target="_blank" rel="noopener">Explore Course →</a>
+                </div>
+
             </div>
+        </div>
 
-            <div class="series-card">
-                <div class="series-icon">🤖</div>
-                <h3>The Robotics Age</h3>
-                <p>Explore robotics through scientific principles and technological ideas.</p>
-                <a href="https://youtube.com/playlist?list=PLCACKd1oh1mI" target="_blank" rel="noopener">Watch Playlist →</a>
+        <!-- PSC VIDEO SERIES -->
+        <div class="collection-group">
+            <div class="collection-heading">
+                <h3>PSC Video Series</h3>
+                <span class="collection-count">15 SERIES</span>
             </div>
+            <p class="collection-description">
+                Curated thematic video collections for independent exploration of physics,
+                mathematics, technology and interdisciplinary science.
+            </p>
 
-            <div class="series-card">
-                <div class="series-icon">∑</div>
-                <h3>Mathematics in AI Era</h3>
-                <p>Discover mathematical ideas connected with the age of artificial intelligence.</p>
-                <a href="https://youtube.com/playlist?list=PLaU792JXMYUQ" target="_blank" rel="noopener">Watch Playlist →</a>
+            <div class="series-grid">
+
+                <div class="series-card">
+                    <div class="series-icon">📏</div>
+                    <h3>Error Analysis Essentials | PSC Short Series</h3>
+                    <p>Explore measurement uncertainty, errors and essential ideas in experimental analysis.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwotyhcfKHpCGCMmCLfEdMsZl" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🩺</div>
+                    <h3>Medical Physics 101: Bridging Science and Healthcare</h3>
+                    <p>Discover how physical principles support medical imaging, diagnosis and healthcare technologies.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwovYLtbkkhWWirwIlxfC0xdN" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">📈</div>
+                    <h3>Econophysics 101: A New Look at Economics</h3>
+                    <p>Explore how concepts and methods from physics offer new perspectives on economic systems.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwosMDK0kSdJbBbdc75osycTn" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">⚙️</div>
+                    <h3>Physics for Engineers: Foundations that Build the Future</h3>
+                    <p>Explore foundational physics concepts and their relevance to engineering applications.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwouMFIS-O0-uQZjlVQJCB3q4" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🔍</div>
+                    <h3>Forensic Physics: How Science Solves Crimes in Court</h3>
+                    <p>Discover how physical principles and scientific evidence contribute to forensic investigation.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwotHkcDr8TZgzoU08f5fUqvi" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">∑</div>
+                    <h3>Mathematics in the AI Era</h3>
+                    <p>Discover mathematical ideas and methods connected with artificial intelligence.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLaU792JXMYUQ" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🧪</div>
+                    <h3>Open Access Tools for Physical Sciences</h3>
+                    <p>Explore accessible digital tools that support learning, research and work in physical sciences.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwov21z7qylFBsWkZ_kiD6vAz" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">☢️</div>
+                    <h3>Radiation Physics: From Fundamentals to Medical Applications</h3>
+                    <p>Learn about radiation physics, its fundamental principles and applications in medicine.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwouZlhtOsDt_TOqgl4alikoK" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🛡️</div>
+                    <h3>Warfare Tech: Science of Modern Combat</h3>
+                    <p>Examine the science and technologies influencing modern defence and warfare.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwouvSCI_H9eKMjCAqckf-6KZ" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🚀</div>
+                    <h3>THE ROAD TO SPACE: ROCKET SCIENCE</h3>
+                    <p>Explore the physical principles behind rockets, propulsion and spaceflight.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLc--Sa0Kuhec" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">📊</div>
+                    <h3>Econophysics Lab: Decoding Markets Through Physics</h3>
+                    <p>Explore quantitative and physics-inspired approaches to understanding markets and financial systems.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwottglsjMuYZk9-CEH9qljd3" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">⚛️</div>
+                    <h3>Quantum Science and Technology</h3>
+                    <p>Discover key ideas and emerging applications in quantum science and technology.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwot2ZNUx9mZvzpln4quwW9Xh" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">🇮🇳</div>
+                    <h3>Indian Knowledge Systems &amp; Physical Sciences | Exploratory Archive (PSC)</h3>
+                    <p>Explore connections between Indian knowledge traditions and the physical sciences.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwos_U08dcSiF0OOM2Q00Cdh-" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">💡</div>
+                    <h3>Tech Uncovered: Discover, Learn, Apply</h3>
+                    <p>Explore technologies, the ideas behind them and their practical applications.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwos3gce1N6Vvp5SYcvgH-rJt" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
+                <div class="series-card">
+                    <div class="series-icon">☀️</div>
+                    <h3>Solar System Safari | Physics-Based Exploration</h3>
+                    <p>Explore the Solar System through scientific observations and physics-based explanations.</p>
+                    <span class="series-type">VIDEO SERIES</span>
+                    <a href="https://www.youtube.com/playlist?list=PLh-AYGuVxwot45055neUCd0yvmwQs7xXE" target="_blank" rel="noopener">Watch Playlist →</a>
+                </div>
+
             </div>
-
-            <div class="series-card">
-                <div class="series-icon">📈</div>
-                <h3>Econophysics 101</h3>
-                <p>Explore connections between physical principles and economic systems.</p>
-                <a href="https://youtube.com/playlist?list=PLh-AYGuVxwosMDK0kSdJbBbdc75osycTn" target="_blank" rel="noopener">Watch Playlist →</a>
-            </div>
-
-            <div class="series-card">
-                <div class="series-icon">🧠</div>
-                <h3>The Physics of Emotions</h3>
-                <p>Explore perspectives connecting physical science with human experience.</p>
-                <a href="https://youtube.com/playlist?list=PLUzan55dE7q0" target="_blank" rel="noopener">Watch Playlist →</a>
-            </div>
-
-            <div class="series-card">
-                <div class="series-icon">🔷</div>
-                <h3>Liquid Crystals</h3>
-                <p>Discover the physics of materials that combine fluidity with molecular order.</p>
-                <a href="https://youtube.com/playlist?list=PLe_4ysmpS9Mo" target="_blank" rel="noopener">Watch Playlist →</a>
-            </div>
-
-            <div class="series-card">
-                <div class="series-icon">🌌</div>
-                <h3>How We Know the Universe</h3>
-                <p>Explore how observations and scientific reasoning reveal the universe.</p>
-                <a href="https://youtube.com/playlist?list=PLh-AYGuVxwosgiLGzkOVItlosyjEehiaM" target="_blank" rel="noopener">Watch Playlist →</a>
-            </div>
-
-            <div class="series-card">
-                <div class="series-icon">🪐</div>
-                <h3>Space Science</h3>
-                <p>Explore scientific ideas about space and the cosmos.</p>
-                <a href="https://youtube.com/playlist?list=PLh-AYGuVxwosSo-wH0P93HTb-tDVUsZDc" target="_blank" rel="noopener">Watch Playlist →</a>
-            </div>
-
         </div>
 
     </section>
+
 
     <!-- FREE LEARNING RESOURCES -->
 
