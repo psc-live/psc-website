@@ -137,6 +137,43 @@
             width: fit-content;
         }
 
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button-lab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 22px;
+            border: 1px solid #42d9ff;
+            border-radius: 5px;
+            color: #42d9ff;
+            background: rgba(16, 36, 58, 0.42);
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        .button-lab:hover {
+            background: #42d9ff;
+            color: #07111f;
+            transform: translateY(-2px);
+        }
+
+        .lab-nav-link {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #42d9ff;
+            border-radius: 5px;
+            color: #42d9ff !important;
+            font-weight: bold;
+        }
+
         /* COMMON SECTION */
 
         .section {
@@ -739,6 +776,7 @@
             <a href="#founder">Founder</a>
             <a href="#">Home</a>
             <a href="#series">Open Courses</a>
+            <a class="lab-nav-link" href="https://psc-live.github.io/psc-virtual-laboratory/">Virtual Laboratory ↗</a>
             <a href="#resources">Resource</a>
             <a href="#connect">Connect</a>
         </nav>
@@ -762,9 +800,12 @@
             research, and curiosity.
         </p>
 
-        <a href="#series" class="button">
-            Explore PSC →
-        </a>
+        <div class="hero-actions">
+            <a href="#series" class="button">Explore PSC →</a>
+            <a href="https://psc-live.github.io/psc-virtual-laboratory/" class="button-lab">
+                Enter PSC Virtual Laboratory ↗
+            </a>
+        </div>
 
     </section>
 
