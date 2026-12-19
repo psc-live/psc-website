@@ -48,10 +48,11 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 15px 8%;
+            padding: 14px 4.5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 30px;
             border-bottom: 1px solid #20364d;
             background: rgba(7, 17, 31, 0.97);
             backdrop-filter: blur(12px);
@@ -81,10 +82,32 @@
             margin-top: 6px;
         }
 
-        nav a {
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex: 1;
+            min-width: 0;
+            gap: clamp(18px, 2vw, 34px);
+        }
+
+        .nav-primary,
+        .nav-featured {
+            display: flex;
+            align-items: center;
+            gap: clamp(16px, 1.8vw, 28px);
+        }
+
+        .nav-primary a,
+        .nav-featured a {
             color: #d0deec;
             text-decoration: none;
-            margin-left: 22px;
+            white-space: nowrap;
+        }
+
+        .nav-featured {
+            margin-left: auto;
+            gap: 18px;
         }
 
         nav a:hover {
@@ -219,8 +242,10 @@
         }
 
         .lab-nav-link {
-            display: inline-block;
-            padding: 8px 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
             border: 1px solid #42d9ff;
             border-radius: 5px;
             color: #42d9ff !important;
@@ -729,12 +754,33 @@
 
             header {
                 flex-direction: column;
-                gap: 18px;
+                gap: 16px;
+                padding: 13px 5%;
+            }
+
+            nav {
+                width: 100%;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .nav-primary,
+            .nav-featured {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 18px;
+            }
+
+            .nav-featured {
+                margin-left: 0;
             }
 
             nav a {
-                margin: 0 7px;
                 font-size: 14px;
+            }
+
+            .lab-nav-link {
+                padding: 8px 11px;
             }
 
             .hero {
@@ -851,15 +897,18 @@
 
         </div>
 
-        <nav>
-            <a href="#about">About</a>
-            <a href="#founder">Founder</a>
-            <a href="#">Home</a>
-            <a href="#series">Open Courses</a>
-            <a class="lab-nav-link" href="https://psc-live.github.io/psc-virtual-laboratory/">Virtual Laboratory ↗</a>
-            <a class="lab-nav-link" href="https://psc-live.github.io/psc-scientific-tools/">Scientific Tools ↗</a>
-            <a href="#resources">Resource</a>
-            <a href="#connect">Connect</a>
+        <nav aria-label="Main navigation">
+            <div class="nav-primary">
+                <a href="#about">About</a>
+                <a href="#founder">Founder</a>
+                <a href="#series">Open Courses</a>
+                <a href="#resources">Resources</a>
+                <a href="#connect">Connect</a>
+            </div>
+            <div class="nav-featured">
+                <a class="lab-nav-link" href="https://psc-live.github.io/psc-virtual-laboratory/">Virtual Laboratory ↗</a>
+                <a class="lab-nav-link" href="https://psc-live.github.io/psc-scientific-tools/">Scientific Tools ↗</a>
+            </div>
         </nav>
 
     </header>
