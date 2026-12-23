@@ -53,7 +53,7 @@ The homepage intentionally loads its extracted legacy and override styles around
 ## Automated quality checks
 
 - `.github/workflows/site-validation.yml` checks all seven HTML pages for one H1, one main landmark, skip navigation, duplicate IDs, image alt attributes, broken local references and missing in-page anchors.
-- `.github/workflows/lighthouse-audit.yml` runs Lighthouse against the pull-request source served locally in GitHub Actions, in both mobile and desktop modes. It audits Performance, Accessibility, Best Practices and SEO, then uploads the HTML and JSON reports as a workflow artifact for 14 days.
+- `.github/workflows/lighthouse-audit.yml` runs Lighthouse against the pull-request source served locally in GitHub Actions, across all seven HTML pages in both mobile and desktop modes (14 audits per run). It audits Performance, Accessibility, Best Practices and SEO, then uploads the HTML and JSON reports as a workflow artifact for 14 days.
 - Lighthouse scores are not hard-coded as pass/fail thresholds yet. The first report should establish a measured baseline before targets are selected.
 
 ## Implementation safeguards
