@@ -1,0 +1,57 @@
+/* PSC Website 2.0 — Design Tokens
+   Brand-aligned foundations. Components should consume these variables
+   rather than introducing one-off colours, spacing, or typography values. */
+
+:root {
+  color-scheme: light;
+  --psc-navy-950: #071426;
+  --psc-navy-900: #0B1930;
+  --psc-navy-800: #142B49;
+  --psc-navy-700: #1D3A5D;
+  --psc-cyan-500: #18B9D4;
+  --psc-cyan-600: #079DBB;
+  --psc-cyan-100: #DDF7FB;
+
+  --psc-ink: #172536;
+  --psc-muted: #5D6B7A;
+  --psc-border: #DCE5ED;
+  --psc-surface: #FFFFFF;
+  --psc-surface-soft: #F3F7FB;
+  --psc-surface-blue: #EAF2F8;
+
+  --psc-font-sans: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --psc-text-xs: 0.78rem;
+  --psc-text-sm: 0.9rem;
+  --psc-text-base: 1rem;
+  --psc-text-lg: 1.15rem;
+  --psc-heading-xl: clamp(2.35rem, 5vw, 4.5rem);
+  --psc-heading-lg: clamp(1.85rem, 3.5vw, 3rem);
+  --psc-heading-md: clamp(1.35rem, 2.4vw, 1.85rem);
+
+  --psc-space-1: 0.25rem;
+  --psc-space-2: 0.5rem;
+  --psc-space-3: 0.75rem;
+  --psc-space-4: 1rem;
+  --psc-space-5: 1.5rem;
+  --psc-space-6: 2rem;
+  --psc-space-7: 3rem;
+  --psc-space-8: 4rem;
+  --psc-space-9: 5.5rem;
+
+  --psc-radius-sm: 0.5rem;
+  --psc-radius-md: 0.9rem;
+  --psc-radius-lg: 1.25rem;
+  --psc-radius-xl: 1.75rem;
+  --psc-radius-pill: 999px;
+
+  --psc-shadow-card: 0 12px 32px rgba(11, 25, 48, 0.08);
+  --psc-shadow-hover: 0 18px 42px rgba(11, 25, 48, 0.13);
+
+  --psc-content-width: 1160px;
+  --psc-reading-width: 760px;
+  --psc-header-height: 76px;
+
+  --psc-transition: 180ms ease;
+}
