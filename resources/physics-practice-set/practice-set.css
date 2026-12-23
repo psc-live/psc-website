@@ -73,10 +73,15 @@
         }
 
         nav a {
+            display: inline-flex;
+            min-height: 28px;
+            align-items: center;
+            padding-block: 4px;
             color: #d0deec;
             text-decoration: none;
             margin-left: 22px;
         }
+        .brand-name { color: #fff; }
 
         nav a:hover {
             color: #42d9ff;
@@ -577,7 +582,7 @@
             align-items: center;
             gap: 24px;
         }
-        .resource-card h3 {
+        .resource-card h2 {
             color: #ffffff;
             font-size: 24px;
             margin: 12px 0;
