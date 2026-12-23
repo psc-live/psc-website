@@ -31,9 +31,10 @@ This branch implements the approved PSC Website 2.0 blueprint for the main PSC w
 - Added page-specific Open Graph and Twitter metadata.
 - Added WebPage structured data to inner pages.
 - Updated sitemap.xml to include the new pages.
-- Added skip-to-content links and semantic main landmarks.
+- Added skip-to-content links and semantic main landmarks across all seven HTML pages, including the Physics Practice Set page.
 - Confirmed one H1 per HTML page, no duplicate IDs and no missing in-page anchor targets.
 - Confirmed all image elements have alt attributes.
+- Adjusted the cyan text/link token to meet WCAG AA contrast on light surfaces and strengthened keyboard-focus visibility.
 - Added lazy loading and asynchronous decoding to profile images.
 
 ## Stylesheet loading order
@@ -54,4 +55,4 @@ This branch implements the approved PSC Website 2.0 blueprint for the main PSC w
 
 ## Remaining final QA
 
-Source-level structural and link-reference checks have been performed. A live rendered browser review, real-device testing and Lighthouse/PageSpeed measurement have not yet been performed on this branch. The existing large PDF and social preview image have not yet been recompressed. Complete these checks before merging to the production branch.
+A GitHub Actions validation workflow now checks all seven HTML pages for one H1, one main landmark, skip navigation, duplicate IDs, image alt attributes, broken local files and missing in-page anchors. The workflow passed on the current implementation. A live rendered browser review, real-device testing and Lighthouse/PageSpeed measurement have not yet been performed on this branch. The existing large PDF and social preview image have not yet been recompressed. Complete these checks before merging to the production branch.
