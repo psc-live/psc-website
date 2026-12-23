@@ -62,9 +62,14 @@ summaries: list[str] = []
 for page in HTML_FILES:
     if any(part in IGNORED_DIRS for part in page.relative_to(ROOT).parts):
         continue
+    source = page.read_text(encoding="utf-8")
+    # Google Search Console verification files use an .html suffix but are
+    # plain-text tokens, not website pages; they are intentionally excluded.
+    if "<html" not in source[:1000].lower():
+        continue
     parser = PageParser()
     try:
-        parser.feed(page.read_text(encoding="utf-8"))
+        parser.feed(source)
         parser.close()
     except Exception as exc:
         errors.append(f"{page.relative_to(ROOT)}: HTML parser error: {exc}")
