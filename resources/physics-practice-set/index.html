@@ -32,6 +32,34 @@
             color: white;
         }
 
+        .psc-skip-link {
+            position: absolute;
+            z-index: 1000;
+            top: 12px;
+            left: 12px;
+            padding: 11px 16px;
+            color: #07111f;
+            background: #42d9ff;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            transform: translateY(-160%);
+        }
+        .psc-skip-link:focus { transform: translateY(0); }
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible {
+            outline: 3px solid #42d9ff;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         /* HEADER */
 
         header {
@@ -600,7 +628,8 @@
     </style>
 </head>
 <body>
-    <header>
+    <a class="psc-skip-link" href="#main-content">Skip to main content</a>
+    <header aria-label="PSC header">
         <div class="brand">
             <img src="../../psc-logo-transparent.png" alt="PSC Logo">
             <div>
@@ -608,7 +637,7 @@
                 <div class="brand-tagline">SCIENCE IS FOR EVERYONE</div>
             </div>
         </div>
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="../../#about">About</a>
             <a href="../../#founder">Founder</a>
             <a href="../../">Home</a>
@@ -618,6 +647,7 @@
         </nav>
     </header>
 
+    <main id="main-content">
     <section class="section about">
         <div class="section-title">
             <div class="tag">PSC FREE LEARNING RESOURCE</div>
@@ -666,6 +696,7 @@
         </p>
     </section>
 
+    </main>
     <footer>
         <strong>Physical Sciences Consultorium (PSC)</strong><br>
         Science is for Everyone.<br>
