@@ -20,6 +20,7 @@ This branch implements the approved PSC Website 2.0 blueprint for the main PSC w
 - Preserved the existing courses, video series, practice resource, About, Founder, leadership and Contact content.
 - Added canonical metadata and Organization/WebSite structured data.
 - Extracted both homepage inline CSS blocks into `assets/css/home.css` and `assets/css/home-overrides.css`, preserving their original cascade positions. The homepage HTML is now about 40.9 KB (roughly 36.6% smaller than the 64.5 KB source snapshot), and the stylesheets can be cached independently.
+- Extracted the Physics Practice Set page's 13.8 KB inline stylesheet into `resources/physics-practice-set/practice-set.css`. Its HTML dropped from about 18.2 KB to 4.4 KB (roughly 75.7% smaller), and its styles can now be cached independently.
 
 ### Phase 3 — Inner pages
 - Added Learn, Research & Innovation, Science for Everyone, About and Contact pages.
