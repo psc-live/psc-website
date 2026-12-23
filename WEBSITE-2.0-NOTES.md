@@ -36,7 +36,7 @@ This branch implements the approved PSC Website 2.0 blueprint for the main PSC w
 - Confirmed all image elements have alt attributes.
 - Adjusted the cyan text/link token to meet WCAG AA contrast on light surfaces and strengthened keyboard-focus visibility.
 - Added lazy loading and asynchronous decoding to profile images.
-- Extracted the homepage's inline presentation CSS into `assets/css/home.css` and linked it before the shared foundation styles, preserving the original cascade while reducing the homepage HTML from about 64.5 KB to 44.5 KB and allowing the stylesheet to be cached independently.
+- Extracted both homepage inline CSS blocks into `assets/css/home.css` and `assets/css/home-overrides.css`, preserving their original cascade positions. This reduces homepage HTML from about 64.5 KB to 40.9 KB (roughly 36.6%) and lets browsers cache the stylesheets independently.
 
 ## Stylesheet loading order
 
