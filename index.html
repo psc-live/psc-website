@@ -872,6 +872,36 @@
         }
 
     </style>
+    <!-- PSC Website 2.0 shared design foundation -->
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="canonical" href="https://psc-live.github.io/psc-website/">
+    <meta name="theme-color" content="#0B1930">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Physical Sciences Consultorium","alternateName":"PSC","url":"https://psc-live.github.io/psc-website/","logo":"https://psc-live.github.io/psc-website/psc-logo-transparent.png","sameAs":["https://www.youtube.com/@PSConsultorium"]}
+    </script>
+    <style>
+      body{background:#fff;color:#172536;font-family:var(--psc-font-sans)}
+      header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.75rem clamp(1rem,4vw,3.5rem);background:#0B1930;border-bottom:1px solid rgba(255,255,255,.1)}
+      header .brand{flex:0 0 auto}
+      header nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.55rem 1rem}
+      header nav a{color:#fff;font-size:.84rem;font-weight:650;text-decoration:none}
+      header nav a:hover{color:#65D9EB}
+      .nav-primary{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.55rem 1rem}
+      .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.95fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding:clamp(3.5rem,7vw,6.5rem) clamp(1.25rem,7vw,7rem);background:radial-gradient(circle at 78% 45%,#173D5A 0,#0B1930 42%,#071426 100%)}
+      .hero-copy{max-width:650px}.hero-copy h1{color:#fff;font-size:clamp(2.7rem,5.4vw,5rem);line-height:1.04;letter-spacing:-.05em}.hero-copy h1 span{color:#48CBE2}.hero-copy p{color:#C5D5E5;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.7}
+      .hero-visual{width:100%;max-width:620px;margin-inline:auto}.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}.hero-actions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.1rem;border-radius:.55rem;text-decoration:none;font-weight:700}.hero-actions .button{color:#071426;background:#18B9D4}.hero-actions .button-lab{color:#fff;border:1px solid rgba(255,255,255,.45);background:transparent}
+      .section{padding:clamp(3.5rem,7vw,5.5rem) 1.25rem;background:#fff;color:#172536}.section-title{max-width:800px;margin:0 auto 2.5rem;text-align:left}.section-title h2,.section h2{color:#0B1930}.collection-heading h3,.series-card h3{color:#0B1930}.series-card{border:1px solid #DCE5ED;border-radius:1rem;box-shadow:0 12px 32px rgba(11,25,48,.07)}.series-card p{color:#5D6B7A}
+      .psc-pillar-icon{margin-bottom:.8rem;color:#079DBB;font-size:2rem;line-height:1}
+      .psc-feature-card{min-height:310px;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.5rem,3vw,2.5rem);border-radius:1.25rem;color:#fff;background:linear-gradient(135deg,#0B1930,#174365)}
+      .psc-feature-card--tools{background:linear-gradient(135deg,#10243C,#15536A)}.psc-feature-card .psc-eyebrow{color:#75E0EE}.psc-feature-card h3{color:#fff;font-size:clamp(1.6rem,2.8vw,2.2rem)}.psc-feature-card p{color:#D1DFEA;max-width:52ch}.psc-feature-mark{margin-bottom:1.1rem;color:#65D9EB;font-size:2.3rem}.psc-feature-card .psc-button{margin-top:auto}.psc-button--outline{color:#fff;background:transparent;border-color:rgba(255,255,255,.5)}.psc-button--outline:hover{color:#fff;background:rgba(255,255,255,.1)}
+      .psc-science-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+      footer{padding:2.5rem 1.25rem;color:#C0D0E0;background:#071426;text-align:center}footer strong{color:#fff}
+      @media(max-width:980px){header{align-items:flex-start;flex-direction:column}header nav,.nav-primary{justify-content:flex-start}.hero{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);padding-inline:2rem}}
+      @media(max-width:700px){header{gap:.75rem;padding:.75rem 1rem}header .brand img{max-width:52px}header nav{width:100%;justify-content:flex-start}.nav-primary{gap:.5rem .85rem}header nav a{font-size:.78rem}.hero{grid-template-columns:1fr;padding:3.5rem 1.25rem}.hero-visual{max-width:500px}.hero-visual-label{font-size:.62rem}.psc-science-layout{grid-template-columns:1fr;gap:1rem}}
+    </style>
 </head>
 
 <body>
@@ -899,15 +929,13 @@
 
         <nav aria-label="Main navigation">
             <div class="nav-primary">
+                <a href="#series">Learn</a>
+                <a href="https://psc-live.github.io/psc-virtual-laboratory/">Virtual Laboratory ↗</a>
+                <a href="https://psc-live.github.io/psc-scientific-tools/">Scientific Tools ↗</a>
+                <a href="#research">Research</a>
+                <a href="#science">Science for Everyone</a>
                 <a href="#about">About</a>
-                <a href="#founder">Founder</a>
-                <a href="#series">Open Courses</a>
-                <a href="#resources">Resources</a>
-                <a href="#connect">Connect</a>
-            </div>
-            <div class="nav-featured">
-                <a class="lab-nav-link" href="https://psc-live.github.io/psc-virtual-laboratory/">Virtual Laboratory ↗</a>
-                <a class="lab-nav-link" href="https://psc-live.github.io/psc-scientific-tools/">Scientific Tools ↗</a>
+                <a href="#connect">Contact</a>
             </div>
         </nav>
 
@@ -932,9 +960,9 @@
             </p>
 
             <div class="hero-actions">
-                <a href="#series" class="button">Explore PSC →</a>
+                <a href="#ecosystem" class="button">Explore PSC →</a>
                 <a href="https://psc-live.github.io/psc-virtual-laboratory/" class="button-lab">
-                    Enter PSC Virtual Laboratory ↗
+                    Explore Virtual Laboratory ↗
                 </a>
             </div>
         </div>
@@ -1029,6 +1057,37 @@
 
     </section>
 
+    <!-- PSC ECOSYSTEM -->
+    <section class="psc-section psc-section--soft" id="ecosystem">
+      <div class="psc-container">
+        <div class="psc-section-heading">
+          <div class="psc-eyebrow">THE PSC ECOSYSTEM</div>
+          <h2>Explore. Experiment. Discover.</h2>
+          <p>PSC brings together open science education, interactive experimentation, scientific tools and public engagement in one connected ecosystem.</p>
+        </div>
+        <div class="psc-grid psc-grid--four">
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">◈</div><h3>Learn</h3><p>Explore open courses, educational series and accessible science resources.</p><a class="psc-link-arrow" href="#series">Explore learning →</a></article>
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">⌬</div><h3>Experiment</h3><p>Connect scientific concepts with interactive experiments and virtual laboratories.</p><a class="psc-link-arrow" href="https://psc-live.github.io/psc-virtual-laboratory/" target="_blank" rel="noopener">Enter the laboratory ↗</a></article>
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">⚙</div><h3>Discover</h3><p>Find scientific software, open-access platforms and useful research tools.</p><a class="psc-link-arrow" href="https://psc-live.github.io/psc-scientific-tools/" target="_blank" rel="noopener">Explore scientific tools ↗</a></article>
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">◎</div><h3>Connect</h3><p>Engage with science communication, interdisciplinary ideas and the PSC community.</p><a class="psc-link-arrow" href="#connect">Connect with PSC →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PSC PLATFORMS -->
+    <section class="psc-section" id="platforms">
+      <div class="psc-container">
+        <div class="psc-section-heading">
+          <div class="psc-eyebrow">EXPLORE OUR PLATFORMS</div>
+          <h2>Scientific learning beyond the classroom.</h2>
+          <p>Discover two dedicated PSC platforms built to make scientific experimentation and research resources more accessible.</p>
+        </div>
+        <div class="psc-grid psc-grid--two">
+          <article class="psc-feature-card psc-feature-card--lab"><div class="psc-feature-mark" aria-hidden="true">⌬</div><div class="psc-eyebrow">INTERACTIVE EXPERIMENTATION</div><h3>PSC Virtual Laboratory</h3><p>Explore interactive experiments across scientific disciplines through a dedicated virtual laboratory.</p><a class="psc-button" href="https://psc-live.github.io/psc-virtual-laboratory/" target="_blank" rel="noopener">Enter Virtual Laboratory ↗</a></article>
+          <article class="psc-feature-card psc-feature-card--tools"><div class="psc-feature-mark" aria-hidden="true">⚙</div><div class="psc-eyebrow">OPEN SCIENTIFIC RESOURCES</div><h3>PSC Scientific Tools Directory</h3><p>Discover a growing collection of scientific software, research utilities and open-access tools.</p><a class="psc-button psc-button--outline" href="https://psc-live.github.io/psc-scientific-tools/" target="_blank" rel="noopener">Explore Scientific Tools ↗</a></article>
+        </div>
+      </div>
+    </section>
     <!-- PSC OPEN COURSES & VIDEO SERIES -->
 
     <section class="section series-section" id="series">
@@ -1276,6 +1335,25 @@
 
 
 
+
+    <!-- RESEARCH & INNOVATION -->
+    <section class="psc-section psc-section--dark" id="research">
+      <div class="psc-container">
+        <div class="psc-section-heading"><div class="psc-eyebrow">RESEARCH & INNOVATION</div><h2>Curiosity that moves science forward.</h2><p>PSC encourages scientific thinking across disciplines, connecting foundational knowledge with emerging technologies, research practices and open scientific resources.</p></div>
+        <div class="psc-grid psc-grid--three">
+          <article class="psc-card psc-card--dark"><h3>Interdisciplinary thinking</h3><p>Explore connections between physical sciences, technology, computation and society.</p></article>
+          <article class="psc-card psc-card--dark"><h3>Research resources</h3><p>Discover tools and learning pathways that support scientific exploration and research literacy.</p></article>
+          <article class="psc-card psc-card--dark"><h3>Emerging frontiers</h3><p>Engage with new ideas and developments shaping the future of science and technology.</p></article>
+        </div>
+      </div>
+    </section>
+    <!-- SCIENCE FOR EVERYONE -->
+    <section class="psc-section psc-section--soft" id="science">
+      <div class="psc-container psc-science-layout">
+        <div><div class="psc-eyebrow">SCIENCE FOR EVERYONE</div><h2>Making science accessible, engaging and meaningful.</h2></div>
+        <div><p>Science belongs to everyone. Through educational content, public engagement and accessible scientific resources, PSC works to make scientific ideas easier to explore and understand.</p><p>Our outreach approach values curiosity, evidence-based thinking and the freedom to ask questions across disciplines.</p><a class="psc-button" href="#connect">Connect with the PSC community →</a></div>
+      </div>
+    </section>
     <!-- ABOUT PSC -->
 
     <section class="section about" id="about">
