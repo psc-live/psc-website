@@ -28,3 +28,9 @@
 /* WCAG AA contrast for light-section labels and supporting copy. */
 #resources .section-title .tag,#about .about-intro .tag,#founder .section-title .tag{color:#00758C}
 #resources .section-title p,#about .about-intro p,#founder .section-title p{color:#5D6B7A}
+
+
+/* Founder name contrast on the dark profile card. */
+#founder .founder-copy h2 {
+  color: #FFFFFF;
+}
