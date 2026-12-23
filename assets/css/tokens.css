@@ -9,7 +9,7 @@
   --psc-navy-800: #142B49;
   --psc-navy-700: #1D3A5D;
   --psc-cyan-500: #18B9D4;
-  --psc-cyan-600: #079DBB;
+  --psc-cyan-600: #00758C; /* accessible text/link cyan on light surfaces */
   --psc-cyan-100: #DDF7FB;
 
   --psc-ink: #172536;
