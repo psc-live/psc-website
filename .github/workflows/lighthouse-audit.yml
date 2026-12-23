@@ -1,0 +1,82 @@
+name: PSC Lighthouse Audit
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psc-lighthouse-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Mobile and desktop Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out pull request source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install Lighthouse
+        run: npm install --global lighthouse@12
+
+      - name: Start local static website
+        run: |
+          python3 -m http.server 4173 --directory . > /tmp/psc-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              echo "Local PSC site is responding."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/psc-http.log
+          exit 1
+
+      - name: Run mobile Lighthouse audits on all pages
+        run: |
+          mkdir -p lighthouse-reports
+          for entry in "home:/" "learn:/pages/learn.html" "research:/pages/research.html" "science-for-everyone:/pages/science-for-everyone.html" "about:/pages/about.html" "contact:/pages/contact.html" "practice-set:/resources/physics-practice-set/"; do
+            IFS=: read -r name path <<< "$entry"
+            lighthouse "http://127.0.0.1:4173${path}" \
+              --chrome-path="$(which chrome)" \
+              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output=html \
+              --output-path="./lighthouse-reports/mobile-${name}"
+          done
+
+      - name: Run desktop Lighthouse audits on all pages
+        run: |
+          for entry in "home:/" "learn:/pages/learn.html" "research:/pages/research.html" "science-for-everyone:/pages/science-for-everyone.html" "about:/pages/about.html" "contact:/pages/contact.html" "practice-set:/resources/physics-practice-set/"; do
+            IFS=: read -r name path <<< "$entry"
+            lighthouse "http://127.0.0.1:4173${path}" \
+              --chrome-path="$(which chrome)" \
+              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+              --preset=desktop \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output=html \
+              --output-path="./lighthouse-reports/desktop-${name}"
+          done
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: psc-lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: warn
+          retention-days: 14

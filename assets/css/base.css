@@ -1,0 +1,127 @@
+/* PSC Website 2.0 — Base and accessibility foundations */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--psc-header-height) + 1rem);
+}
+
+body {
+  margin: 0;
+  color: var(--psc-ink);
+  background: var(--psc-surface);
+  font-family: var(--psc-font-sans);
+  font-size: var(--psc-text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--psc-cyan-600);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--psc-navy-800);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--psc-cyan-600);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--psc-navy-900);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--psc-heading-xl);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: var(--psc-heading-lg);
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: var(--psc-heading-md);
+  letter-spacing: -0.02em;
+}
+
+p {
+  max-width: 72ch;
+}
+
+:target {
+  scroll-margin-top: calc(var(--psc-header-height) + 1rem);
+}
+
+.psc-skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  color: var(--psc-navy-950);
+  background: var(--psc-cyan-500);
+  border-radius: var(--psc-radius-sm);
+  transform: translateY(-160%);
+}
+
+.psc-skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

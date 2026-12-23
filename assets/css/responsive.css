@@ -1,0 +1,54 @@
+/* PSC Website 2.0 — Responsive layout rules */
+
+.psc-grid > * {
+  grid-column: span 4;
+}
+
+.psc-grid--two > * {
+  grid-column: span 6;
+}
+
+.psc-grid--three > * {
+  grid-column: span 4;
+}
+
+.psc-grid--four > * {
+  grid-column: span 3;
+}
+
+@media (max-width: 900px) {
+  .psc-grid--four > * {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --psc-header-height: 68px;
+  }
+
+  .psc-container {
+    width: min(calc(100% - 2rem), var(--psc-content-width));
+  }
+
+  .psc-grid > *,
+  .psc-grid--two > *,
+  .psc-grid--three > *,
+  .psc-grid--four > * {
+    grid-column: 1 / -1;
+  }
+
+  .psc-section {
+    padding-block: 3.25rem;
+  }
+
+  .psc-card {
+    border-radius: var(--psc-radius-md);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 820px) {
+  .psc-container {
+    width: min(calc(100% - 2.25rem), var(--psc-content-width));
+  }
+}

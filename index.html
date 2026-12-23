@@ -29,852 +29,26 @@
     <meta name="twitter:description" content="Science is for Everyone. Explore physics, learning and scientific ideas with PSC.">
     <meta name="twitter:image" content="https://psc-live.github.io/psc-website/psc-social-preview.png">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #07111f;
-            color: white;
-        }
-
-        /* HEADER */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 14px 4.5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 30px;
-            border-bottom: 1px solid #20364d;
-            background: rgba(7, 17, 31, 0.97);
-            backdrop-filter: blur(12px);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand img {
-            width: 65px;
-            height: 65px;
-            object-fit: contain;
-        }
-
-        .brand-name {
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .brand-tagline {
-            color: #42d9ff;
-            font-size: 10px;
-            letter-spacing: 2px;
-            margin-top: 6px;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            flex: 1;
-            min-width: 0;
-            gap: clamp(18px, 2vw, 34px);
-        }
-
-        .nav-primary,
-        .nav-featured {
-            display: flex;
-            align-items: center;
-            gap: clamp(16px, 1.8vw, 28px);
-        }
-
-        .nav-primary a,
-        .nav-featured a {
-            color: #d0deec;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .nav-featured {
-            margin-left: auto;
-            gap: 18px;
-        }
-
-        nav a:hover {
-            color: #42d9ff;
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 75vh;
-            padding: 82px 10%;
-            display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
-            align-items: center;
-            gap: clamp(28px, 4vw, 64px);
-            background:
-                radial-gradient(ellipse at 78% 46%, rgba(22, 61, 92, 0.72), transparent 48%),
-                linear-gradient(110deg, #07111f 45%, #0a1b2d 100%);
-            overflow: hidden;
-        }
-
-        .hero-copy {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-visual {
-            position: relative;
-            width: 100%;
-            max-width: 620px;
-            justify-self: end;
-            isolation: isolate;
-        }
-
-        .hero-visual::before {
-            content: "";
-            position: absolute;
-            inset: 12% 8%;
-            background: radial-gradient(circle, rgba(66, 217, 255, 0.15), transparent 68%);
-            filter: blur(22px);
-            z-index: -1;
-        }
-
-        .hero-visual svg {
-            display: block;
-            width: 100%;
-            height: auto;
-            overflow: visible;
-        }
-
-        .hero-visual-label {
-            position: absolute;
-            padding: 9px 13px;
-            border: 1px solid rgba(66, 217, 255, 0.28);
-            border-radius: 7px;
-            background: rgba(8, 24, 41, 0.88);
-            color: #d9f7ff;
-            font-size: 11px;
-            letter-spacing: 1.4px;
-            font-weight: 700;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
-            backdrop-filter: blur(8px);
-        }
-
-        .hero-visual-label.research { top: 12%; left: 1%; }
-        .hero-visual-label.education { top: 12%; right: 0; }
-        .hero-visual-label.experiment { bottom: 12%; left: 0; }
-        .hero-visual-label.community { bottom: 12%; right: 0; }
-
-        .tag {
-            color: #42d9ff;
-            letter-spacing: 3px;
-            font-size: 13px;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: clamp(45px, 7vw, 82px);
-            max-width: 850px;
-            line-height: 1.1;
-            margin-bottom: 25px;
-        }
-
-        h1 span {
-            color: #42d9ff;
-        }
-
-        .hero p {
-            color: #c0d0df;
-            font-size: 19px;
-            line-height: 1.8;
-            max-width: 650px;
-            margin-bottom: 30px;
-        }
-
-        .button {
-            background: #42d9ff;
-            color: #07111f;
-            padding: 15px 25px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            width: fit-content;
-        }
-
-        .hero-actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .button-lab {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 14px 22px;
-            border: 1px solid #42d9ff;
-            border-radius: 5px;
-            color: #42d9ff;
-            background: rgba(16, 36, 58, 0.42);
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.2s, color 0.2s, transform 0.2s;
-        }
-
-        .button-lab:hover {
-            background: #42d9ff;
-            color: #07111f;
-            transform: translateY(-2px);
-        }
-
-        .lab-nav-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px 15px;
-            border: 1px solid #42d9ff;
-            border-radius: 5px;
-            color: #42d9ff !important;
-            font-weight: bold;
-        }
-
-        /* COMMON SECTION */
-
-        .section {
-            padding: 85px 10%;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .section-title h2 {
-            font-size: 36px;
-            margin: 15px 0;
-        }
-
-        .section-title p {
-            color: #b6c8da;
-            line-height: 1.8;
-        }
-
-        /* EXPLORE PSC */
-
-        .explore {
-            background: #0b192a;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .card {
-            background: #10243a;
-            padding: 30px;
-            border: 1px solid #25435e;
-            border-radius: 10px;
-        }
-
-        .card h3 {
-            margin: 15px 0;
-            font-size: 22px;
-        }
-
-        .card p {
-            color: #b6c8da;
-            line-height: 1.7;
-        }
-
-        .icon {
-            font-size: 32px;
-        }
-
-        /* ABOUT PSC */
-
-        .about {
-            background: #07111f;
-        }
-
-        .about-intro {
-            max-width: 850px;
-            margin: 0 auto 55px;
-            text-align: center;
-        }
-
-        .about-intro h2 {
-            font-size: 40px;
-            margin-bottom: 25px;
-        }
-
-        .about-intro p {
-            color: #c0d0df;
-            font-size: 17px;
-            line-height: 1.9;
-            margin-bottom: 15px;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .about-box {
-            padding: 32px;
-            background: #10243a;
-            border: 1px solid #25435e;
-            border-radius: 10px;
-        }
-
-        .about-box h3 {
-            color: #42d9ff;
-            font-size: 23px;
-            margin-bottom: 18px;
-        }
-
-        .about-box p {
-            color: #b6c8da;
-            line-height: 1.8;
-        }
-
-        .about-box-wide {
-            grid-column: 1 / -1;
-        }
-
-        .focus-list {
-            margin-top: 15px;
-            padding-left: 20px;
-            color: #c0d0df;
-            line-height: 2;
-        }
-
-        /* CONNECT WITH PSC */
-
-        .connect-section {
-            background: #0b192a;
-            padding: 65px 10%;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 30px;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 20px;
-            border: 1px solid #25435e;
-            border-radius: 8px;
-            background: #10243a;
-            color: #d0deec;
-            text-decoration: none;
-            font-weight: bold;
-            transition: border-color 0.2s, color 0.2s, transform 0.2s;
-        }
-
-        .social-link:hover {
-            border-color: #42d9ff;
-            color: #42d9ff;
-            transform: translateY(-3px);
-        }
-
-        .social-symbol {
-            color: #42d9ff;
-            font-size: 19px;
-            font-weight: bold;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(280px, 1.15fr);
-            gap: 30px;
-            max-width: 1000px;
-            margin: 38px auto 0;
-            text-align: left;
-        }
-
-        .contact-info, .contact-form {
-            background: #10243a;
-            border: 1px solid #25435e;
-            border-radius: 12px;
-            padding: 28px;
-        }
-
-        .contact-info h3, .contact-form h3 {
-            color: #ffffff;
-            margin: 0 0 14px;
-        }
-
-        .contact-info p {
-            color: #c0d0df;
-            line-height: 1.8;
-        }
-
-        .contact-email {
-            color: #42d9ff;
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-form label {
-            display: block;
-            color: #d0deec;
-            margin: 14px 0 7px;
-            font-weight: 600;
-        }
-
-        .contact-form input, .contact-form select, .contact-form textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px 13px;
-            border: 1px solid #35536e;
-            border-radius: 7px;
-            background: #07111f;
-            color: #ffffff;
-            font: inherit;
-        }
-
-        .contact-form textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
-
-        .contact-form button {
-            margin-top: 18px;
-            padding: 13px 22px;
-            border: 0;
-            border-radius: 7px;
-            background: #42d9ff;
-            color: #07111f;
-            font-weight: 700;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        .contact-form button:hover {
-            background: #ffffff;
-        }
-
-        .form-note {
-            color: #9fb3c7;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-top: 12px;
-        }
-
-        @media (max-width: 760px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* FOOTER */
-
-        footer {
-            padding: 35px 20px;
-            text-align: center;
-            color: #8da2b7;
-            border-top: 1px solid #20364d;
-            line-height: 1.9;
-        }
-
-        footer strong {
-            color: white;
-        }
-
-        /* PSC VIDEO SERIES */
-
-        .series-section {
-            background: #0b192a;
-        }
-
-        .series-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .series-card {
-            display: flex;
-            flex-direction: column;
-            background: #10243a;
-            border: 1px solid #25435e;
-            border-radius: 10px;
-            padding: 25px;
-            min-height: 215px;
-        }
-
-        .series-card h3 {
-            color: #ffffff;
-            font-size: 20px;
-            margin: 14px 0 10px;
-        }
-
-        .series-card p {
-            color: #b6c8da;
-            line-height: 1.65;
-            flex-grow: 1;
-        }
-
-        .series-card a {
-            display: inline-block;
-            margin-top: 20px;
-            color: #42d9ff;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        .series-card a:hover {
-            color: #ffffff;
-        }
-
-        .series-icon {
-            font-size: 29px;
-        }
-
-        .collection-group {
-            margin-top: 54px;
-        }
-
-        .collection-heading {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 22px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid #25435e;
-        }
-
-        .collection-heading h3 {
-            color: #ffffff;
-            font-size: clamp(23px, 3vw, 29px);
-        }
-
-        .collection-count {
-            color: #42d9ff;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .collection-description {
-            color: #b6c8da;
-            line-height: 1.7;
-            margin: -8px 0 22px;
-        }
-
-        .series-card .series-type {
-            display: inline-block;
-            width: fit-content;
-            margin-top: 12px;
-            padding: 5px 9px;
-            border: 1px solid #28506c;
-            border-radius: 20px;
-            color: #8fdff3;
-            font-size: 11px;
-            letter-spacing: 0.4px;
-        }
-
-        @media (max-width: 700px) {
-            .collection-group {
-                margin-top: 42px;
-            }
-
-            .collection-heading {
-                align-items: flex-start;
-            }
-        }
-
-        /* FEATURED PLAYLIST PLAYER */
-
-        .watch-section {
-            background: #07111f;
-        }
-
-        .watch-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .video-frame {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            border: 1px solid #25435e;
-            border-radius: 12px;
-            background: #10243a;
-        }
-
-        .video-frame iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .watch-note {
-            color: #b6c8da;
-            text-align: center;
-            line-height: 1.7;
-            margin-top: 18px;
-        }
-
-        /* FOUNDER PROFILE */
-
-        .founder-section {
-            background: #07111f;
-        }
-
-        .founder-content {
-            display: grid;
-            grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.6fr);
-            gap: 48px;
-            align-items: center;
-            max-width: 1050px;
-            margin: 0 auto;
-            padding: 32px;
-            background: linear-gradient(135deg, #10243a, #0b192a);
-            border: 1px solid #25435e;
-            border-radius: 14px;
-        }
-
-        .founder-photo {
-            width: 100%;
-            max-width: 340px;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            object-position: center 35%;
-            border-radius: 12px;
-            border: 2px solid #42d9ff;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .founder-copy h2 {
-            font-size: clamp(29px, 4vw, 40px);
-            margin: 8px 0 10px;
-        }
-
-        .founder-role {
-            color: #42d9ff;
-            font-weight: bold;
-            margin-bottom: 22px;
-        }
-
-        .founder-copy p {
-            color: #c0d0df;
-            line-height: 1.85;
-            margin-bottom: 15px;
-        }
-
-        .founder-belief {
-            color: #42d9ff !important;
-            font-size: 19px;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-
-
-        .leadership-content {
-            display: grid;
-            grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.6fr);
-            gap: 42px;
-            align-items: center;
-            max-width: 1050px;
-            margin: 28px auto 0;
-            padding: 30px 32px;
-            background: linear-gradient(135deg, #10243a, #0b192a);
-            border: 1px solid #25435e;
-            border-radius: 14px;
-        }
-        .leadership-photo {
-            width: 100%;
-            max-width: 280px;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            object-position: center 35%;
-            border-radius: 12px;
-            border: 2px solid #42d9ff;
-            display: block;
-            margin: 0 auto;
-        }
-        .leadership-copy h3 {
-            color: #fff;
-            font-size: clamp(25px, 3vw, 34px);
-            margin: 8px 0 10px;
-        }
-        .leadership-role {
-            color: #42d9ff;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-        .leadership-copy p {
-            color: #c0d0df;
-            line-height: 1.8;
-        }
-        @media(max-width: 700px) {
-            .leadership-content {
-                grid-template-columns: 1fr;
-                gap: 22px;
-                padding: 24px;
-            }
-        }
-
-        /* MOBILE */
-
-        @media(max-width: 700px) {
-
-            header {
-                flex-direction: column;
-                gap: 16px;
-                padding: 13px 5%;
-            }
-
-            nav {
-                width: 100%;
-                flex-direction: column;
-                gap: 14px;
-            }
-
-            .nav-primary,
-            .nav-featured {
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 12px 18px;
-            }
-
-            .nav-featured {
-                margin-left: 0;
-            }
-
-            nav a {
-                font-size: 14px;
-            }
-
-            .lab-nav-link {
-                padding: 8px 11px;
-            }
-
-            .hero {
-                min-height: auto;
-                padding: 76px 7% 58px;
-                grid-template-columns: 1fr;
-                gap: 42px;
-            }
-
-            .hero-visual {
-                width: min(100%, 500px);
-                justify-self: center;
-                margin: 0 auto;
-            }
-
-            .hero-visual-label {
-                font-size: 9px;
-                padding: 7px 9px;
-            }
-
-            .hero-visual-label.research { top: 7%; }
-            .hero-visual-label.education { top: 7%; }
-            .hero-visual-label.experiment { bottom: 7%; }
-            .hero-visual-label.community { bottom: 7%; }
-
-            .cards,
-            .about-grid,
-            .series-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section {
-                padding: 65px 7%;
-            }
-
-            .about-intro h2 {
-                font-size: 32px;
-            }
-
-            .founder-content {
-                grid-template-columns: 1fr;
-                gap: 28px;
-                padding: 22px;
-            }
-
-            .founder-photo {
-                max-width: 280px;
-            }
-        }
-
-
-        /* FREE LEARNING RESOURCES */
-        .resource-card {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 32px;
-            background: #10243a;
-            border: 1px solid #25435e;
-            border-radius: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-        }
-        .resource-card h3 {
-            color: #ffffff;
-            font-size: 24px;
-            margin: 12px 0;
-        }
-        .resource-card p {
-            color: #b6c8da;
-            line-height: 1.7;
-            margin-bottom: 10px;
-        }
-        .resource-meta {
-            color: #42d9ff;
-            font-size: 13px;
-            margin: 14px 0;
-        }
-        .resource-note {
-            color: #9fb3c7;
-            font-size: 13px;
-        }
-        @media (max-width: 700px) {
-            .resource-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-    </style>
+    <link rel="stylesheet" href="assets/css/home.css">
+
+    
+    <!-- PSC Website 2.0 shared design foundation -->
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="canonical" href="https://psc-live.github.io/psc-website/">
+    <meta name="theme-color" content="#0B1930">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Physical Sciences Consultorium","alternateName":"PSC","url":"https://psc-live.github.io/psc-website/","logo":"https://psc-live.github.io/psc-website/apple-touch-icon.png","sameAs":["https://www.youtube.com/@PSConsultorium","https://www.linkedin.com/company/physical-sciences-consultorium/","https://www.facebook.com/PhysicalSciencesConsultorium","https://www.instagram.com/psconsultorium/"]},{"@type":"WebSite","name":"Physical Sciences Consultorium","alternateName":"PSC","url":"https://psc-live.github.io/psc-website/"}]}
+    </script>
+    <link rel="stylesheet" href="assets/css/home-overrides.css">
+    
 </head>
 
 <body>
+    <a class="psc-skip-link" href="#main-content">Skip to main content</a>
 
     <!-- HEADER -->
 
@@ -882,7 +56,7 @@
 
         <div class="brand">
 
-            <img src="psc-logo-transparent.png"
+            <img src="apple-touch-icon.png"
                  alt="PSC Logo">
 
             <div>
@@ -899,20 +73,19 @@
 
         <nav aria-label="Main navigation">
             <div class="nav-primary">
-                <a href="#about">About</a>
-                <a href="#founder">Founder</a>
-                <a href="#series">Open Courses</a>
-                <a href="#resources">Resources</a>
-                <a href="#connect">Connect</a>
-            </div>
-            <div class="nav-featured">
-                <a class="lab-nav-link" href="https://psc-live.github.io/psc-virtual-laboratory/">Virtual Laboratory ↗</a>
-                <a class="lab-nav-link" href="https://psc-live.github.io/psc-scientific-tools/">Scientific Tools ↗</a>
+                <a href="pages/learn.html">Learn</a>
+                <a href="https://psc-live.github.io/psc-virtual-laboratory/">Virtual Laboratory ↗</a>
+                <a href="https://psc-live.github.io/psc-scientific-tools/">Scientific Tools ↗</a>
+                <a href="pages/research.html">Research</a>
+                <a href="pages/science-for-everyone.html">Science for Everyone</a>
+                <a href="pages/about.html">About</a>
+                <a href="pages/contact.html">Contact</a>
             </div>
         </nav>
 
     </header>
 
+    <main id="main-content">
 
     <!-- HOMEPAGE -->
 
@@ -932,9 +105,9 @@
             </p>
 
             <div class="hero-actions">
-                <a href="#series" class="button">Explore PSC →</a>
+                <a href="#ecosystem" class="button">Explore PSC →</a>
                 <a href="https://psc-live.github.io/psc-virtual-laboratory/" class="button-lab">
-                    Enter PSC Virtual Laboratory ↗
+                    Explore Virtual Laboratory ↗
                 </a>
             </div>
         </div>
@@ -1029,6 +202,37 @@
 
     </section>
 
+    <!-- PSC ECOSYSTEM -->
+    <section class="psc-section psc-section--soft" id="ecosystem">
+      <div class="psc-container">
+        <div class="psc-section-heading">
+          <div class="psc-eyebrow">THE PSC ECOSYSTEM</div>
+          <h2>Explore. Experiment. Discover.</h2>
+          <p>PSC brings together open science education, interactive experimentation, scientific tools and public engagement in one connected ecosystem.</p>
+        </div>
+        <div class="psc-grid psc-grid--four">
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">◈</div><h3>Learn</h3><p>Explore open courses, educational series and accessible science resources.</p><a class="psc-link-arrow" href="#series">Explore learning →</a></article>
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">⌬</div><h3>Experiment</h3><p>Connect scientific concepts with interactive experiments and virtual laboratories.</p><a class="psc-link-arrow" href="https://psc-live.github.io/psc-virtual-laboratory/" target="_blank" rel="noopener">Enter the laboratory ↗</a></article>
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">⚙</div><h3>Discover</h3><p>Find scientific software, open-access platforms and useful research tools.</p><a class="psc-link-arrow" href="https://psc-live.github.io/psc-scientific-tools/" target="_blank" rel="noopener">Explore scientific tools ↗</a></article>
+          <article class="psc-card"><div class="psc-pillar-icon" aria-hidden="true">◎</div><h3>Connect</h3><p>Engage with science communication, interdisciplinary ideas and the PSC community.</p><a class="psc-link-arrow" href="#connect">Connect with PSC →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PSC PLATFORMS -->
+    <section class="psc-section" id="platforms">
+      <div class="psc-container">
+        <div class="psc-section-heading">
+          <div class="psc-eyebrow">EXPLORE OUR PLATFORMS</div>
+          <h2>Scientific learning beyond the classroom.</h2>
+          <p>Discover two dedicated PSC platforms built to make scientific experimentation and research resources more accessible.</p>
+        </div>
+        <div class="psc-grid psc-grid--two">
+          <article class="psc-feature-card psc-feature-card--lab"><div class="psc-feature-mark" aria-hidden="true">⌬</div><div class="psc-eyebrow">INTERACTIVE EXPERIMENTATION</div><h3>PSC Virtual Laboratory</h3><p>Explore interactive experiments across scientific disciplines through a dedicated virtual laboratory.</p><a class="psc-button" href="https://psc-live.github.io/psc-virtual-laboratory/" target="_blank" rel="noopener">Enter Virtual Laboratory ↗</a></article>
+          <article class="psc-feature-card psc-feature-card--tools"><div class="psc-feature-mark" aria-hidden="true">⚙</div><div class="psc-eyebrow">OPEN SCIENTIFIC RESOURCES</div><h3>PSC Scientific Tools Directory</h3><p>Discover a growing collection of scientific software, research utilities and open-access tools.</p><a class="psc-button psc-button--outline" href="https://psc-live.github.io/psc-scientific-tools/" target="_blank" rel="noopener">Explore Scientific Tools ↗</a></article>
+        </div>
+      </div>
+    </section>
     <!-- PSC OPEN COURSES & VIDEO SERIES -->
 
     <section class="section series-section" id="series">
@@ -1276,6 +480,25 @@
 
 
 
+
+    <!-- RESEARCH & INNOVATION -->
+    <section class="psc-section psc-section--dark" id="research">
+      <div class="psc-container">
+        <div class="psc-section-heading"><div class="psc-eyebrow">RESEARCH & INNOVATION</div><h2>Curiosity that moves science forward.</h2><p>PSC encourages scientific thinking across disciplines, connecting foundational knowledge with emerging technologies, research practices and open scientific resources.</p></div>
+        <div class="psc-grid psc-grid--three">
+          <article class="psc-card psc-card--dark"><h3>Interdisciplinary thinking</h3><p>Explore connections between physical sciences, technology, computation and society.</p></article>
+          <article class="psc-card psc-card--dark"><h3>Research resources</h3><p>Discover tools and learning pathways that support scientific exploration and research literacy.</p></article>
+          <article class="psc-card psc-card--dark"><h3>Emerging frontiers</h3><p>Engage with new ideas and developments shaping the future of science and technology.</p></article>
+        </div>
+      </div>
+    </section>
+    <!-- SCIENCE FOR EVERYONE -->
+    <section class="psc-section psc-section--soft" id="science">
+      <div class="psc-container psc-science-layout">
+        <div><div class="psc-eyebrow">SCIENCE FOR EVERYONE</div><h2>Making science accessible, engaging and meaningful.</h2></div>
+        <div><p>Science belongs to everyone. Through educational content, public engagement and accessible scientific resources, PSC works to make scientific ideas easier to explore and understand.</p><p>Our outreach approach values curiosity, evidence-based thinking and the freedom to ask questions across disciplines.</p><a class="psc-button" href="#connect">Connect with the PSC community →</a></div>
+      </div>
+    </section>
     <!-- ABOUT PSC -->
 
     <section class="section about" id="about">
@@ -1404,7 +627,7 @@
 
         <div class="founder-content">
             <img class="founder-photo"
-                 src="founder-lalit.jpg"
+                 src="founder-lalit.jpg" loading="lazy" decoding="async"
                  alt="Lalit Kumar Shukla, Founder of Physical Sciences Consultorium">
 
             <div class="founder-copy">
@@ -1437,7 +660,7 @@
 
         <div class="leadership-content">
             <img class="leadership-photo"
-                 src="asmita-dwivedi.jpg"
+                 src="asmita-dwivedi.jpg" loading="lazy" decoding="async"
                  alt="Asmita Dwivedi, Chief Operating Officer of Physical Sciences Consultorium">
 
             <div class="leadership-copy">
@@ -1559,6 +782,8 @@
 
     </section>
 
+
+    </main>
 
     <!-- FOOTER -->
 
