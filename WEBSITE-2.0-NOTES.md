@@ -19,6 +19,7 @@ This branch implements the approved PSC Website 2.0 blueprint for the main PSC w
 - Added Research & Innovation and Science for Everyone sections.
 - Preserved the existing courses, video series, practice resource, About, Founder, leadership and Contact content.
 - Added canonical metadata and Organization/WebSite structured data.
+- Extracted both homepage inline CSS blocks into `assets/css/home.css` and `assets/css/home-overrides.css`, preserving their original cascade positions. The homepage HTML is now about 40.9 KB (roughly 36.6% smaller than the 64.5 KB source snapshot), and the stylesheets can be cached independently.
 
 ### Phase 3 — Inner pages
 - Added Learn, Research & Innovation, Science for Everyone, About and Contact pages.
@@ -36,24 +37,35 @@ This branch implements the approved PSC Website 2.0 blueprint for the main PSC w
 - Confirmed all image elements have alt attributes.
 - Adjusted the cyan text/link token to meet WCAG AA contrast on light surfaces and strengthened keyboard-focus visibility.
 - Added lazy loading and asynchronous decoding to profile images.
-- Extracted both homepage inline CSS blocks into `assets/css/home.css` and `assets/css/home-overrides.css`, preserving their original cascade positions. This reduces homepage HTML from about 64.5 KB to 40.9 KB (roughly 36.6%) and lets browsers cache the stylesheets independently.
 
 ## Stylesheet loading order
 
-1. `assets/css/tokens.css`
-2. `assets/css/base.css`
-3. `assets/css/components.css`
-4. `assets/css/responsive.css`
-5. `assets/css/pages.css`
+The homepage intentionally loads its extracted legacy and override styles around the shared foundation in this order:
+1. `assets/css/home.css` — extracted original homepage presentation rules.
+2. `assets/css/tokens.css`
+3. `assets/css/base.css`
+4. `assets/css/components.css`
+5. `assets/css/responsive.css`
+6. `assets/css/pages.css`
+7. `assets/css/home-overrides.css` — homepage-specific 2.0 layout overrides.
+
+## Automated quality checks
+
+- `.github/workflows/site-validation.yml` checks all seven HTML pages for one H1, one main landmark, skip navigation, duplicate IDs, image alt attributes, broken local references and missing in-page anchors.
+- `.github/workflows/lighthouse-audit.yml` runs Lighthouse against the pull-request source served locally in GitHub Actions, in both mobile and desktop modes. It audits Performance, Accessibility, Best Practices and SEO, then uploads the HTML and JSON reports as a workflow artifact for 14 days.
+- Lighthouse scores are not hard-coded as pass/fail thresholds yet. The first report should establish a measured baseline before targets are selected.
 
 ## Implementation safeguards
 
 - Existing homepage and resource content has been retained.
 - Existing favicon, logo, founder and leadership assets remain in place.
 - The website remains compatible with static GitHub Pages hosting.
-- No backend, framework or third-party runtime dependency was introduced.
+- No backend or frontend framework was introduced.
 - The working branch is `psc-website-2.0-phase-1`; the default `main` branch has not been changed.
 
 ## Remaining final QA
 
-A GitHub Actions validation workflow now checks all seven HTML pages for one H1, one main landmark, skip navigation, duplicate IDs, image alt attributes, broken local files and missing in-page anchors. The workflow passed on the current implementation. A live rendered browser review, real-device testing and Lighthouse/PageSpeed measurement have not yet been performed on this branch. The existing large PDF and social preview image have not yet been recompressed. Complete these checks before merging to the production branch.
+- Review the first mobile and desktop Lighthouse reports and address material findings.
+- Perform rendered visual review and real-device checks for desktop, tablet and mobile layouts. Source-level checks do not replace visual testing.
+- Review and, if quality can be preserved, optimise the existing large PDF and social preview image.
+- Keep the pull request unmerged until the final QA review and explicit production approval.
