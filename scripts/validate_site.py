@@ -46,10 +46,13 @@ class PageParser(HTMLParser):
 
 def resolve_local(page: Path, reference: str) -> tuple[Path | None, str]:
     parsed = urlsplit(reference)
-    if parsed.scheme or parsed.netloc or not parsed.path:
+    if parsed.scheme or parsed.netloc:
         return None, parsed.fragment
     raw_path = unquote(parsed.path)
-    target = (page.parent / raw_path).resolve() if not raw_path.startswith("/") else (ROOT / raw_path.lstrip("/")).resolve()
+    if not raw_path:
+        target = page.resolve()
+    else:
+        target = (page.parent / raw_path).resolve() if not raw_path.startswith("/") else (ROOT / raw_path.lstrip("/")).resolve()
     if target.is_dir():
         target = target / "index.html"
     return target, parsed.fragment
