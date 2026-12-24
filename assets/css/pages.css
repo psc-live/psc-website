@@ -42,3 +42,74 @@
 .psc-page-main .social-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}.psc-page-main .social-link{padding:.7rem 1rem;border:1px solid var(--psc-border);border-radius:var(--psc-radius-pill);text-decoration:none;font-weight:700}
 @media(max-width:900px){.psc-page-header{align-items:flex-start;flex-direction:column}.psc-page-nav{justify-content:flex-start}.psc-page-main .series-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.psc-page-brand img{width:42px;height:42px}.psc-page-nav{gap:.45rem .8rem}.psc-page-nav a{font-size:.75rem}.psc-page-main .series-grid,.psc-page-main .about-grid,.psc-page-main .contact-grid,.psc-page-main .founder-content,.psc-page-main .leadership-content{grid-template-columns:1fr}.psc-page-main .about-box-wide{grid-column:auto}.psc-page-main .resource-card{align-items:flex-start;flex-direction:column}.psc-page-main .founder-photo,.psc-page-main .leadership-photo{max-width:260px}}
+
+
+/* Desktop refinement: compact page introductions and consistent reading rhythm. */
+@media (min-width: 701px) {
+  .psc-page-hero {
+    padding-block: clamp(3.25rem, 5vw, 4.75rem);
+  }
+
+  .psc-page-hero h1 {
+    max-width: 900px;
+    font-size: clamp(2.5rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .psc-page-hero p {
+    font-size: 1.06rem;
+    line-height: 1.7;
+  }
+
+  .psc-page-content {
+    padding-block: 3rem;
+  }
+
+  .psc-page-main .section {
+    padding-block: 3.5rem;
+  }
+
+  .psc-page-main .section-title {
+    margin-bottom: 1.75rem;
+  }
+
+  .psc-page-main .section-title h2,
+  .psc-page-main .section h2 {
+    font-size: clamp(1.9rem, 2.5vw, 2.25rem);
+    line-height: 1.16;
+  }
+
+  .psc-page-main .section-title p,
+  .psc-page-main .collection-description,
+  .psc-page-main .series-card p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .psc-page-main .collection-group {
+    margin-block: 1.75rem;
+  }
+
+  .psc-page-main .series-grid {
+    gap: 1rem;
+  }
+
+  .psc-page-main .series-card {
+    padding: 1.25rem;
+  }
+
+  .psc-page-main .about-intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .psc-page-main .founder-content,
+  .psc-page-main .leadership-content {
+    gap: 1.5rem;
+    margin-block: 1.5rem;
+  }
+
+  .psc-page-main .connect-section {
+    padding-block: 3.5rem;
+  }
+}
