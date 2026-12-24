@@ -34,3 +34,89 @@
 #founder .founder-copy h2 {
   color: #FFFFFF;
 }
+
+
+/* Desktop refinement: tighter section rhythm and clearer type hierarchy. */
+@media (min-width: 701px) {
+  .section {
+    padding-block: clamp(3.5rem, 5vw, 4.75rem);
+  }
+
+  .section-title {
+    margin-bottom: 2rem;
+  }
+
+  .section-title h2 {
+    font-size: clamp(2rem, 2.6vw, 2.35rem);
+    line-height: 1.15;
+  }
+
+  .section-title p {
+    font-size: 1.06rem;
+    line-height: 1.7;
+  }
+
+  /* Preserve heading contrast on the dark learning-series surface. */
+  .series-section .section-title h2 {
+    color: #FFFFFF;
+  }
+
+  .collection-group {
+    margin-top: 2.75rem;
+  }
+
+  .collection-heading {
+    margin-bottom: 1rem;
+    padding-bottom: .75rem;
+  }
+
+  .collection-heading h3 {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+  }
+
+  .collection-description,
+  .series-card p,
+  .resource-card p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .series-grid {
+    gap: 1.15rem;
+  }
+
+  .series-card {
+    padding: 1.35rem;
+    min-height: 200px;
+  }
+
+  .about-intro {
+    margin-bottom: 2.5rem;
+  }
+
+  .about-intro h2 {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .about-intro p {
+    font-size: 1.03rem;
+    line-height: 1.75;
+  }
+
+  .founder-content,
+  .leadership-content {
+    gap: 2.25rem;
+    padding: 1.75rem;
+  }
+
+  .founder-copy p,
+  .leadership-copy p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .connect-section {
+    padding-block: 3.5rem;
+  }
+}
